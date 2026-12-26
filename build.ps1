@@ -23,11 +23,12 @@ $dependencies = foreach ($pattern in $patterns) {
 if (-not ($dependencies.Name -contains 'paper-api-26.3.build.277-stable.jar')) {
     throw 'Paper API build 26.3-277 not found. Check your Paper libraries directory.'
 }
+$dependencies += Get-Item -Path (Join-Path $PaperHome 'plugins/Nova-0.25.0-alpha.11*.jar'),(Join-Path $PaperHome 'plugins/ViaVersion-*.jar')
 $classpath = $dependencies.FullName -join [IO.Path]::PathSeparator
 $build = Join-Path $PSScriptRoot 'build'
 $classes = Join-Path $build 'classes'
 $artifact = Join-Path $build 'NovaFix.jar'
-$source = Join-Path $PSScriptRoot 'src/main/java/local/novafix/NovaFix.java'
+$source = (Get-ChildItem -Path (Join-Path $PSScriptRoot 'src/main/java/local/novafix/*.java')).FullName
 $resources = Join-Path $PSScriptRoot 'src/main/resources'
 New-Item -ItemType Directory -Force -Path $classes | Out-Null
 

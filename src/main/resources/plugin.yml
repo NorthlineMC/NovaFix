@@ -1,6 +1,7 @@
 name: NovaFix
 main: local.novafix.NovaFix
-version: 1.0.0
+version: 1.2.0
 api-version: '26.3'
 depend: [Nova]
+softdepend: [ViaVersion]
 loadbefore: [TrailPacks]

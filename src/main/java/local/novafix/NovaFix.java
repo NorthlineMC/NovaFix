@@ -54,6 +54,9 @@ public final class NovaFix extends JavaPlugin {
                 throw new IllegalStateException("Patch did not apply to both targets",patch.error);
             }
             getLogger().info("Applied 2 fixes in memory: decorative slot clicks and missing item categories. Nova JAR unchanged.");
+            if (getServer().getPluginManager().isPluginEnabled("ViaVersion")) {
+                new AddonAccess(this);
+            }
         } catch(Exception | LinkageError err){
             getLogger().log(Level.SEVERE,"NovaFix disabled. No file changes made.",err);
             getServer().getPluginManager().disablePlugin(this);
